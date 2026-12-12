@@ -477,10 +477,12 @@ The first half-width card counts `07LR` movements; a matching card shows the new
 EBBR METAR wind direction and speed in degrees and knots, with an arrow pointing toward the
 direction the wind is blowing. The text still reports the METAR direction of origin. It also
 shows the observation time in Belgian local time and a wind-only expected landing approach,
-calculated with the same runway preference and gust-aware limits as the TAF prognosis below.
-This is where aircraft should approach based on the measured wind, not a report of the runway
-they are actually using. The card has an
-empty state until a usable wind reading has been collected. The cards stack on smaller screens.
+calculated with the same runway preferences and component limits as the TAF prognosis below.
+If the METAR has no gust or the gust is below 9 kt, the prediction adds 9 kt to the sustained
+wind speed before calculating tailwind and crosswind. With a gust of 9 kt or more, the prediction
+uses the greater of the sustained speed and gust speed. The displayed METAR speed, component
+readouts, and status lights use the reported sustained wind. The card has an empty state until a
+usable wind reading has been collected. The cards stack on smaller screens.
 The next three cards count `25LR`, `01`, and `19` movements
 whose `created_at` is within the current Europe/Brussels calendar day.
 Each movement card also shows estimated headwind or tailwind and crosswind in knots, derived

@@ -24,6 +24,13 @@ def test_gust_is_used_for_feasibility():
     assert predict_landing_approach(180, 8, 30) == "19"
 
 
+@pytest.mark.parametrize(
+    ("gust", "expected"), [(None, "19"), (0, "19"), (8.9, "19"), (9, "25LR"), (30, "19")]
+)
+def test_metar_wind_speed_includes_allowance_when_gust_is_missing_or_below_nine(gust, expected):
+    assert predict_landing_approach(180, 13.1, gust, metar=True) == expected
+
+
 @pytest.mark.parametrize("direction,speed", [(None, 10), ("VRB", 10), (90, None), (90, -1)])
 def test_unusable_forecast_wind_has_no_prediction(direction, speed):
     assert predict_landing_approach(direction, speed) is None

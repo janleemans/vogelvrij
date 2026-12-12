@@ -316,7 +316,7 @@ def wind_display(wind: WindObservation | None) -> dict | None:
     if wind is None:
         return None
     direction, speed, gust = stored_wind_values(wind)
-    approach = predict_landing_approach(direction, speed, gust)
+    approach = predict_landing_approach(direction, speed, gust, metar=True)
     lights = {
         corridor: wind_light(direction, speed, heading, TAILWIND_LIMITS[corridor])
         for corridor, heading in RUNWAY_HEADINGS.items()

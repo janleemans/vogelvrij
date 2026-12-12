@@ -208,10 +208,10 @@ def test_new_movement_snapshots_latest_metar_and_keeps_it_on_repeat_sightings():
     session = _session()
     session.scalar.return_value = None
     wind = SimpleNamespace(
-        direction_degrees=240,
+        direction_degrees=0,
         speed_mps=13 * 0.514444,
         gust_speed_mps=None,
-        raw_data={"wdir": 240, "wspd": 13},
+        raw_data={"wdir": 360, "wspd": 13},
     )
     session.scalars.return_value.first.return_value = wind
     first = _observation(50.77, 4.445, 10)
@@ -221,9 +221,9 @@ def test_new_movement_snapshots_latest_metar_and_keeps_it_on_repeat_sightings():
     assert sync_movements_for_run(session, run) == 2
     for observation in run.observations:
         movement = observation.flight_movement
-        assert movement.wind_direction_degrees == 240
+        assert movement.wind_direction_degrees == 360
         assert movement.wind_speed_knots == 13
-        assert movement.expected_approach == "25LR"
+        assert movement.expected_approach == "01"
     assert session.scalars.call_count == 1
     assert "wind_observations.source =" in str(session.scalars.call_args.args[0])
 
@@ -240,7 +240,7 @@ def test_new_movement_snapshots_latest_metar_and_keeps_it_on_repeat_sightings():
     ) == 0
     assert repeat.flight_movement is original
     assert (original.wind_direction_degrees, original.wind_speed_knots,
-            original.expected_approach) == (240, 13, "25LR")
+            original.expected_approach) == (360, 13, "01")
     assert session.scalars.call_count == 1
 
     boundary = START + timedelta(minutes=15)

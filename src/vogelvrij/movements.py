@@ -105,7 +105,7 @@ def sync_movements_for_run(session: Session, run: CollectionRun) -> int:
                 last_observed_at=observation.observed_at,
                 wind_direction_degrees=direction,
                 wind_speed_knots=speed,
-                expected_approach=predict_landing_approach(direction, speed, gust),
+                expected_approach=predict_landing_approach(direction, speed, gust, metar=True),
             )
             session.add(movement)
             recent_by_aircraft[aircraft_icao] = movement

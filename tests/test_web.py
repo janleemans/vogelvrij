@@ -281,8 +281,10 @@ def test_wind_display_uses_original_metar_values_and_local_time():
     assert values["speed"] == "13 kt"
     assert values["bearing"] == 180.0
     assert values["observed"] == "19/09/2026 19:50"
-    assert values["approach"] == "25LR"
+    assert values["approach"] == "01"
     assert set(values["components"]) == {"07LR", "25LR", "01", "19"}
+    assert values["components"]["25LR"] == "Rugwind 4.4 kt · Zijwind 12.2 kt"
+    assert values["lights"]["25LR"] == "green"
     assert values["lights"]["19"] == "red"
     assert values["lights"]["01"] == "green"
     counts = {"07LR": 3, "25LR": 2, "01": 1, "19": 0}
@@ -290,7 +292,7 @@ def test_wind_display_uses_original_metar_values_and_local_time():
     assert 'transform="rotate(180 50 50)"' in page
     assert 'id="wind-direction">360°' in page
     assert 'id="wind-speed">13 kt' in page
-    assert 'id="wind-approach">25LR' in page
+    assert 'id="wind-approach">01' in page
     assert "Te verwachten nadering op basis van gemeten wind" in page
     assert 'id="wind-content" hidden' not in page
     assert 'id="wind-empty" hidden' in page
@@ -434,7 +436,7 @@ def test_forecast_transition_and_temporary_wind_keep_distinct_prognoses():
         valid_from=datetime(2026, 9, 19, 18, tzinfo=timezone.utc),
         valid_to=datetime(2026, 9, 21, tzinfo=timezone.utc),
         raw_data={"fcsts": [
-            {"timeFrom": 1789840800, "timeTo": 1789898400, "wdir": 240, "wspd": 12},
+            {"timeFrom": 1789840800, "timeTo": 1789898400, "wdir": 180, "wspd": 14},
             {"timeFrom": 1789866000, "timeTo": 1789891200,
              "fcstChange": "TEMPO", "wdir": 180, "wspd": 30},
             {"timeFrom": 1789898400, "timeBec": 1789905600, "timeTo": 1789948800,
